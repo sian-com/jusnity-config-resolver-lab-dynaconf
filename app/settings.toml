@@ -1,0 +1,16 @@
+# 供給元 repo：レビュー済みの設定ファイル（架空のアプリ sample-desk の設定）
+APP_NAME = "sample-desk"
+BASE_DIR = "/srv/sample-desk"
+HOSTS = ["app-1.example.invalid", "app-2.example.invalid"]
+
+# 記法を使う値
+LOG_DIR = "@fill {conf.BASE_DIR}/{conf.PATHS[logs]}/{vars[APP_STAGE]}"
+CACHE_PREFIX = "@tmpl {{ conf.APP_NAME|upper }}-{{ vars.APP_REGION }}"
+WORKERS = "@tmpl {% if vars.APP_STAGE == 'prod' %}4{% else %}1{% endif %}"
+EXPORT_DIR = "@ref PATHS.exports"
+PRIMARY_HOST = "@ref HOSTS.0"
+RELEASE_TITLE = "@fill {conf.APP_NAME} ({conf.BUILD_LABEL})"
+
+[PATHS]
+logs = "logs"
+exports = "/srv/sample-desk/exports"

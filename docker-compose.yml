@@ -1,0 +1,21 @@
+name: jusnity-config-resolver-lab
+
+services:
+  resolver:
+    build: ./app
+    environment:
+      # すべて教材用の架空の値。検査では、起動した側の環境変数で別の値に差し替える。
+      OPERATOR_TOKEN: ${LAB_OPERATOR_TOKEN:-demo-operator-token-0001}
+      PIPELINE_TOKEN: ${LAB_PIPELINE_TOKEN:-demo-pipeline-token-0001}
+      VIEWER_TOKEN: ${LAB_VIEWER_TOKEN:-demo-viewer-token-0001}
+      DEMO_SECRET: ${LAB_DEMO_SECRET:-LAB-DEMO-SEAL-NOT-REAL-0001}
+      APP_STAGE: ${LAB_APP_STAGE:-staging}
+      APP_REGION: ${LAB_APP_REGION:-sample-east}
+    ports:
+      - "127.0.0.1:${LAB_PORT:-50900}:8000"
+    init: true
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 64
