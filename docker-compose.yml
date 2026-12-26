@@ -1,4 +1,4 @@
-name: jusnity-config-resolver-lab
+name: jusnity-config-resolver-lab-main
 
 services:
   resolver:
